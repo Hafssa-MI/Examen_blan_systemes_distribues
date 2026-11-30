@@ -110,3 +110,11 @@ Les événements `OrderCreatedEvent` et `OrderStatusChangedEvent` sont enregistr
     * http://localhost:8083/api/order/queries/all
 ![img_21.png](img_21.png)
 
+### 6.8 Analytics Service ( kafka Streams)
+- Ce microservice analyse les commandes en temps réel.
+- **Publication :** à chaque nouvelle commande, Order Service envoie son montant dans le topic Kafka `orders-topic`.
+- **Traitement :** Kafka Streams regroupe les messages en fenêtres de **5 secondes** et calcule le **nombre** de commandes et leur **montant total**.
+- **Consultation :** les résultats sont accessibles via `http://localhost:8084/api/analytics/orders` (fenêtres des 10 dernières minutes).
+**Test :** création de plusieurs commandes successives, puis vérification des résultats dans la console et dans le navigateur.
+![img_22.png](img_22.png)
+
