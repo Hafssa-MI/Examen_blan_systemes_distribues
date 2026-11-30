@@ -56,3 +56,15 @@ Un projet parent centralise les versions, et chaque module en hérite.
 - Sa configuration (routes vers customer, inventory, order et analytics) est fournie par le Config Service.
  ![img_3.png](img_3.png)
  ![img_4.png](img_4.png)
+
+### 6.3 Axon Server
+
+- Axon Server est déployé avec Docker. Il assure le routage des commandes, des événements et des requêtes, ainsi que le stockage des événements (Event Store).
+- docker run -d --name axonserver -p 8024:8024 -p 8124:8124 axoniq/axonserver
+ ![img_5.png](img_5.png)
+
+### 6.4 CommonApi
+
+- Module partagé par tous les microservices (librairie Maven, sans application). Il contient les éléments communs du modèle CQRS : les énumérations (`ProductState`, `OrderStatus`), les commandes, les événements, les requêtes et les DTOs des trois domaines (Customer, Inventory, Order).
+- Les services Command et Query communiquent uniquement à travers ces classes, ce qui garantit leur découplage.
+  ![img_6.png](img_6.png)
