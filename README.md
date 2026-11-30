@@ -5,13 +5,13 @@
 ## 1. Présentation
 Application distribuée basée sur les microservices, pilotée par les événements (Event Sourcing et CQRS), pour gérer les commandes de produits des clients.
 
-**Technologies :** Java 21, Spring Boot 4.0.7, Spring Cloud 2025.1.2, Axon 4.13.1, Axon Server, Kafka, MySQL
+**Technologies :** Java 21, Spring Boot 4.0.7, Spring Cloud 2025.1.2, Axon 4.13.1, Axon Server, Kafka, H2
 
 ## 2. Architecture technique
 Frontend → Gateway → Microservices (Customer, Inventory, Order)
 - Services techniques : Eureka, Config Service
 - Axon Server : bus de commandes, d'événements, de requêtes et Event Store
-- MySQL : une base de lecture par microservice
+- H2 : une base de lecture par microservice
 - Kafka : analyse en temps réel (Analytics Service)
 
 ## 3. Diagramme de classes
@@ -39,7 +39,13 @@ Un projet parent centralise les versions, et chaque module en hérite.
 
 ---
 
-### ## 6.1 Discovery Service
-Serveur Eureka qui permet aux microservices de s'enregistrer et de se découvrir.
+### 6.1 Discovery Service
+- Serveur Eureka qui permet aux microservices de s'enregistrer et de se découvrir.
 
 ![img.png](img.png)
+
+### 6.2. Config Service
+- Serveur de configuration centralisée (mode natif). Chaque microservice y récupère ses propriétés.
+  * http://localhost:8888/customer-service/default
+        ![img_1.png](img_1.png)
+        ![img_2.png](img_2.png)
