@@ -12,6 +12,7 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @AllArgsConstructor
 public class OrderLineDTO {
+    private String id;
     private String productId;
     private int quantity;
     private BigDecimal unitPrice;

@@ -71,6 +71,26 @@ Un projet parent centralise les versions, et chaque module en hérite.
 
 
 ### 6.5 Customer service
+- Ce microservice gère les clients (id, nom, adresse, email, téléphone). Il applique les patterns **CQRS** et **Event Sourcing** :
+- **Partie Command** : reçoit les demandes d'écriture, les traite dans l'Aggregate et publie des événements, conservés dans Axon Server.
+- **Partie Query** : écoute ces événements, met à jour la base H2 et répond aux requêtes de consultation.
 
 ![img_7.png](img_7.png)
 ![img_8.png](img_8.png)
+![img_9.png](img_9.png)
+
+### 6.6 Inventory service 
+- Ce microservice gère les catégories et les produits. Chaque produit appartient à une catégorie et possède un nom, un prix, une quantité en stock et un état.
+- **Commandes :** créer une catégorie, créer un produit, mettre à jour le stock, changer l'état d'un produit.
+- **Requêtes :** lister les catégories, lister les produits, consulter un produit par son id.
+
+Chaque modification produit un événement enregistré dans l'Event Store, à partir duquel la base de lecture H2 est mise à jour.
+
+![img_10.png](img_10.png)
+![img_11.png](img_11.png)
+![img_12.png](img_12.png)
+![img_13.png](img_13.png)
+![img_14.png](img_14.png)
+![img_15.png](img_15.png)
+![img_16.png](img_16.png)
+

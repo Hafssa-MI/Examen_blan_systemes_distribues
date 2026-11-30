@@ -1,0 +1,41 @@
+### 1. Créer une catégorie
+POST http://localhost:8082/api/inventory/commands/categories/create
+Content-Type: application/json
+
+{
+  "name": "Informatique",
+  "description": "Materiel informatique"
+}
+
+> {% client.global.set("categoryId", response.body); %}
+
+### 2. Créer un produit
+POST http://localhost:8082/api/inventory/commands/products/create
+Content-Type: application/json
+
+{
+  "name": "Ordinateur portable",
+  "price": 8500,
+  "quantity": 10,
+  "categoryId": "{{categoryId}}"
+}
+
+> {% client.global.set("productId", response.body); %}
+
+### 3. Lister les catégories
+GET http://localhost:8082/api/inventory/queries/categories/all
+
+### 4. Lister les produits
+GET http://localhost:8082/api/inventory/queries/products/all
+
+### 5. Consulter le produit
+GET http://localhost:8082/api/inventory/queries/products/{{productId}}
+
+### 6. Ajouter 5 unités au stock
+PUT http://localhost:8082/api/inventory/commands/products/{{productId}}/stock?quantity=5
+
+### 7. Changer l'état
+PUT http://localhost:8082/api/inventory/commands/products/{{productId}}/state?state=OUT_OF_STOCK
+
+### 8. Vérifier les modifications
+GET http://localhost:8082/api/inventory/queries/products/{{productId}}
