@@ -94,3 +94,19 @@ Chaque modification produit un événement enregistré dans l'Event Store, à pa
 ![img_15.png](img_15.png)
 ![img_16.png](img_16.png)
 
+### 6.7 Order service
+- Ce microservice gère les commandes. Chaque commande concerne un client et contient une ou plusieurs lignes, chacune liée à un produit.
+- **Commandes :** créer une commande et changer son statut.
+- **Statuts :** Créée → Activée → En préparation → Expédiée → Livrée. Une commande peut être abandonnée avant son expédition.
+- **Règles métier :** une commande doit contenir au moins une ligne, et les transitions de statut invalides sont refusées.
+
+Les événements `OrderCreatedEvent` et `OrderStatusChangedEvent` sont enregistrés dans Axon Server.
+
+![img_17.png](img_17.png)
+![img_18.png](img_18.png)
+![img_19.png](img_19.png)
+![img_20.png](img_20.png)
+
+    * http://localhost:8083/api/order/queries/all
+![img_21.png](img_21.png)
+

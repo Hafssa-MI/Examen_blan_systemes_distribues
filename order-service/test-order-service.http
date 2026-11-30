@@ -1,0 +1,17 @@
+### Créer une commande
+POST http://localhost:8083/api/order/commands/create
+Content-Type: application/json
+
+{
+  "customerId": "CLIENT_ID",
+  "deliveryAddress": "Casablanca",
+  "deliveryDate": "2026-12-05",
+  "lines": [
+    { "productId": "PRODUCT_ID", "quantity": 2, "unitPrice": 8500, "discount": 0.10 }
+  ]
+}
+
+> {% client.global.set("orderId", response.body); %}
+
+### Activer la commande
+PUT http://localhost:8083/api/order/commands/{{orderId}}/status?status=ACTIVATED

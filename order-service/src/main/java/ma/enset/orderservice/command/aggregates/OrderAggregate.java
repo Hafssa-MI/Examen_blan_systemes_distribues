@@ -1,17 +1,17 @@
 package ma.enset.orderservice.command.aggregates;
 
-import ma.enset.commonapi.commands.order.*;
-import ma.enset.commonapi.dtos.order.OrderLineDTO;
+import ma.enset.commonapi.commands.order.ChangeOrderStatusCommand;
+import ma.enset.commonapi.commands.order.CreateOrderCommand;
 import ma.enset.commonapi.enums.OrderStatus;
-import ma.enset.commonapi.events.order.*;
+import ma.enset.commonapi.events.order.OrderCreatedEvent;
+import ma.enset.commonapi.events.order.OrderStatusChangedEvent;
 import org.axonframework.commandhandling.CommandHandler;
 import org.axonframework.eventsourcing.EventSourcingHandler;
 import org.axonframework.modelling.command.AggregateIdentifier;
 import org.axonframework.modelling.command.AggregateLifecycle;
 import org.axonframework.spring.stereotype.Aggregate;
 
-import java.math.BigDecimal;
-import java.util.Date;
+import java.time.LocalDate;
 
 @Aggregate
 public class OrderAggregate {
@@ -28,25 +28,20 @@ public class OrderAggregate {
         if (command.getLines() == null || command.getLines().isEmpty()) {
             throw new IllegalArgumentException("La commande doit avoir au moins une ligne");
         }
-        BigDecimal total = BigDecimal.ZERO;
-        for (OrderLineDTO line : command.getLines()) {
-            if (line.getQuantity() <= 0 || line.getUnitPrice() == null) {
-                throw new IllegalArgumentException("Ligne de commande invalide");
-            }
-            BigDecimal discount = line.getDiscount() == null ? BigDecimal.ZERO : line.getDiscount();
-            total = total.add(line.getUnitPrice()
-                    .multiply(BigDecimal.valueOf(line.getQuantity()))
-                    .multiply(BigDecimal.ONE.subtract(discount)));
+        if (command.getLines().stream()
+                .anyMatch(l -> l.getQuantity() <= 0 || l.getUnitPrice() == null)) {
+            throw new IllegalArgumentException("Ligne de commande invalide");
         }
         AggregateLifecycle.apply(new OrderCreatedEvent(
-                command.getId(), command.getCustomerId(), command.getDeliveryAddress(),
-                new Date(), command.getLines(), total));
+                command.getId(), command.getCustomerId(), LocalDate.now(),
+                command.getDeliveryDate(), command.getDeliveryAddress(),
+                OrderStatus.CREATED, command.getLines()));
     }
 
     @EventSourcingHandler
     public void on(OrderCreatedEvent event) {
         this.id = event.getId();
-        this.status = OrderStatus.CREATED;
+        this.status = event.getStatus();
     }
 
     @CommandHandler
@@ -57,12 +52,12 @@ public class OrderAggregate {
             case ACTIVATED -> next == OrderStatus.PREPARING || next == OrderStatus.CANCELLED;
             case PREPARING -> next == OrderStatus.SHIPPED || next == OrderStatus.CANCELLED;
             case SHIPPED -> next == OrderStatus.DELIVERED;
-            case DELIVERED, CANCELLED -> false;
+            default -> false;
         };
         if (!allowed) {
             throw new IllegalStateException("Transition interdite : " + status + " -> " + next);
         }
-        AggregateLifecycle.apply(new OrderStatusChangedEvent(command.getId(), next, new Date()));
+        AggregateLifecycle.apply(new OrderStatusChangedEvent(command.getId(), next));
         return command.getId();
     }
 
