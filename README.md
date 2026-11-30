@@ -49,3 +49,10 @@ Un projet parent centralise les versions, et chaque module en hérite.
   * http://localhost:8888/customer-service/default
         ![img_1.png](img_1.png)
         ![img_2.png](img_2.png)
+
+### 6.2 Gateway Service
+
+- La gateway (port 9999) est le point d'entrée unique du système : elle reçoit les requêtes du frontend et les route vers les microservices en les retrouvant par leur nom grâce à Eureka.
+- Sa configuration (routes vers customer, inventory, order et analytics) est fournie par le Config Service.
+ ![img_3.png](img_3.png)
+ ![img_4.png](img_4.png)
