@@ -68,3 +68,9 @@ Un projet parent centralise les versions, et chaque module en hérite.
 - Module partagé par tous les microservices (librairie Maven, sans application). Il contient les éléments communs du modèle CQRS : les énumérations (`ProductState`, `OrderStatus`), les commandes, les événements, les requêtes et les DTOs des trois domaines (Customer, Inventory, Order).
 - Les services Command et Query communiquent uniquement à travers ces classes, ce qui garantit leur découplage.
   ![img_6.png](img_6.png)
+
+
+### 6.5 Customer service
+
+![img_7.png](img_7.png)
+![img_8.png](img_8.png)
