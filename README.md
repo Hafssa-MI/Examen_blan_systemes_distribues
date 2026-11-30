@@ -31,3 +31,15 @@ Frontend → Gateway → Microservices (Customer, Inventory, Order)
 
 ## 5. Configuration Maven
 Un projet parent centralise les versions, et chaque module en hérite.
+
+
+---
+
+## 6. Réalisations :
+
+---
+
+### ## 6.1 Discovery Service
+Serveur Eureka qui permet aux microservices de s'enregistrer et de se découvrir.
+
+![img.png](img.png)
