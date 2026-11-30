@@ -118,3 +118,36 @@ Les événements `OrderCreatedEvent` et `OrderStatusChangedEvent` sont enregistr
 **Test :** création de plusieurs commandes successives, puis vérification des résultats dans la console et dans le navigateur.
 ![img_22.png](img_22.png)
 
+
+### 6.9 Gateway Service
+
+- Le Gateway (port 9999) est le point d'entrée unique de l'application. Il redirige chaque requête vers le microservice concerné, trouvé grâce à Eureka, et autorise les appels du frontend (CORS).
+
+| Chemin | Microservice |
+|---|---|
+| `/api/customers/**` | Customer Service |
+| `/api/inventory/**` | Inventory Service |
+| `/api/order/**` | Order Service |
+| `/api/analytics/**` | Analytics Service |
+
+Les routes sont définies en Java avec `RouteLocator`.
+
+### 6.10 Frontend (React)
+
+Interface web développée avec React et Vite, qui communique avec les microservices à travers le Gateway. Elle permet de :
+
+- gérer les clients, les catégories et les produits ;
+- passer des commandes et faire évoluer leur statut ;
+- consulter les statistiques en temps réel.
+
+![img_23.png](img_23.png)
+![img_24.png](img_24.png)
+![img_25.png](img_25.png)
+
+## Lancement de l'application
+
+1. Démarrer Axon Server et Kafka (Docker)
+2. Démarrer discovery-service puis config-service
+3. Démarrer les microservices métier et analytics-service
+4. Démarrer gateway-service
+5. Dans `frontend` : `npm install` puis `npm run dev`, et ouvrir `http://localhost:5173`

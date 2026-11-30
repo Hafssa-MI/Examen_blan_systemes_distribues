@@ -39,3 +39,24 @@ PUT http://localhost:8082/api/inventory/commands/products/{{productId}}/state?st
 
 ### 8. Vérifier les modifications
 GET http://localhost:8082/api/inventory/queries/products/{{productId}}
+
+### A. Créer une catégorie via le gateway
+POST http://localhost:9999/api/inventory/commands/categories/create
+Content-Type: application/json
+
+{ "name": "Telephone", "description": "Smartphones" }
+
+### B. Lire en direct sur inventory
+GET http://localhost:8082/api/inventory/queries/categories/all
+
+### C. Lire via le gateway
+GET http://localhost:9999/api/inventory/queries/categories/all
+
+### Créer une catégorie directement
+POST http://localhost:8082/api/inventory/commands/categories/create
+Content-Type: application/json
+
+{ "name": "Telephone", "description": "Smartphones" }
+
+### Lister les catégories directement
+GET http://localhost:8082/api/inventory/queries/categories/all
